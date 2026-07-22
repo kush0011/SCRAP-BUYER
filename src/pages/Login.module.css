@@ -1,0 +1,514 @@
+/* ============================================
+   AUTH PAGE — LOGIN.MODULE.CSS
+   ============================================ */
+
+/* ─── Page Shell ─── */
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 2rem;
+  background-color: #0f172a;
+}
+
+/* ─── Parallax Background ─── */
+.parallaxBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+.parallaxBg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bgOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.8), rgba(30, 41, 59, 0.6));
+  z-index: 1;
+}
+
+/* ─── Ambient Blobs ─── */
+.blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(110px);
+  pointer-events: none;
+  z-index: 0;
+  animation: blobDrift 18s ease-in-out infinite;
+}
+.blob1 {
+  width: 520px; height: 520px;
+  background: radial-gradient(circle, rgba(99, 102, 241, 0.35), transparent 70%);
+  top: -120px; left: -120px;
+  animation-delay: 0s;
+}
+.blob2 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.3), transparent 70%);
+  bottom: -100px; right: -80px;
+  animation-delay: -6s;
+}
+.blob3 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: -12s;
+}
+
+@keyframes blobDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(30px, -20px) scale(1.05); }
+  66%       { transform: translate(-20px, 25px) scale(0.97); }
+}
+
+/* ============================================
+   DESKTOP WRAPPER — sliding panel container
+   ============================================ */
+.wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  min-height: 560px;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex;
+  background:#0A0A0A ;
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(99, 102, 241, 0.1);
+  z-index: 2;
+}
+
+/* ─── Form panels ─── */
+.formPanel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Login panel sits on the RIGHT by default */
+.loginPanel {
+  right: 0;
+  left: auto;
+  z-index: 2;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Signup panel sits on the LEFT by default */
+.signupPanel {
+  left: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-40px);
+}
+
+/* ── When signupActive ──
+   Login slides off right, Signup slides in from left */
+.signupActive .loginPanel {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(40px);
+}
+.signupActive .signupPanel {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+
+/* ─── Overlay ─── */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 10;
+  overflow: hidden;
+  transition: transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+  background: linear-gradient(135deg, #ff8400 0%, #FF6B00 50%, #f0b992 100%);
+}
+
+/* When signup is active, overlay slides to the RIGHT half */
+.signupActive .overlay {
+  transform: translateX(100%);
+}
+
+.overlayPanel {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  transition: opacity 0.4s ease, transform 0.7s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* Left overlay (prompts signup) — visible by default */
+.overlayLeft {
+  left: 0;
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+.signupActive .overlayLeft {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-40px);
+}
+
+/* Right overlay (prompts login) — hidden by default */
+.overlayRight {
+  right: 0;
+  left: auto;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(40px);
+}
+.signupActive .overlayRight {
+  opacity: 1;
+  pointer-events: all;
+  transform: translateX(0);
+}
+
+.overlayContent {
+  text-align: center;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.overlayLogo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  padding: 0.3rem 1rem;
+  border-radius: 999px;
+}
+
+.overlayContent h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.overlayContent p {
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.95rem;
+  max-width: 220px;
+  line-height: 1.6;
+}
+
+.overlayBtn {
+  margin-top: 0.5rem;
+  padding: 0.65rem 2rem;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: transparent;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.2s ease;
+  letter-spacing: 0.05em;
+}
+.overlayBtn:hover {
+  background: #fff;
+  color: #e57b46;
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   FORM INTERNALS
+   ============================================ */
+.form {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 0 1.5rem;
+}
+
+.formIcon {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.formTitle {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #f8fafc;
+  text-align: center;
+  margin: 0;
+}
+
+.formSub {
+  color: #94a3b8;
+  font-size: 0.88rem;
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ─── Field with icon ─── */
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.fieldIcon {
+  position: absolute;
+  left: 0.85rem;
+  font-size: 1rem;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+  filter: grayscale(0.3);
+}
+
+.input {
+  width: 100%;
+  padding: 0.8rem 0.9rem 0.8rem 2.6rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f8fafc;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.input:focus {
+  border-color: rgba(99, 102, 241, 0.7);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+/* ─── Forgot row ─── */
+.forgotRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.forgotLink {
+  font-size: 0.8rem;
+  color: #818cf8;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.forgotLink:hover { color: #a5b4fc; }
+
+/* ─── Submit button ─── */
+.submitBtn {
+  width: 100%;
+  padding: 0.85rem;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff7402f3, #f89c5a);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, opacity 0.2s;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.submitBtn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+  transition: left 0.55s ease;
+}
+.submitBtn:hover::before { left: 100%; }
+
+.submitBtn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(99, 102, 241, 0.45);
+}
+.submitBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ─── Spinner ─── */
+.spinner {
+  display: inline-block;
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(255,255,255,0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ─── Switch row ─── */
+.switchRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #94a3b8;
+}
+
+.switchBtn {
+  background: none;
+  border: none;
+  color: #818cf8;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0;
+  transition: color 0.2s;
+}
+.switchBtn:hover { color: #a5b4fc; }
+
+/* ─── Error / Success boxes ─── */
+.errorBox {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: #f87171;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  animation: fadeUp 0.3s ease;
+}
+
+.successBox {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: #4ade80;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  text-align: center;
+  animation: fadeUp 0.3s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   MOBILE — hide wrapper, show stacked layout
+   ============================================ */
+
+/* Mobile tabs + mobile forms — hidden on desktop */
+.mobileTabs,
+.mobileForms {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  /* Hide the desktop sliding wrapper */
+  .wrapper {
+    display: none;
+  }
+
+  /* Show mobile layout */
+  .page {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 4rem 1.25rem 2rem;
+    gap: 0;
+  }
+
+  .mobileTabs {
+    display: flex;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+    margin-bottom: 1.5rem;
+    z-index: 2;
+    position: relative;
+  }
+
+  .mobileTab {
+    flex: 1;
+    padding: 0.65rem;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #94a3b8;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .mobileTabActive {
+    background: linear-gradient(135deg, #6366f1, #a855f7);
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+  }
+
+  .mobileForms {
+    display: block;
+    z-index: 2;
+    position: relative;
+    animation: fadeUp 0.4s ease;
+  }
+
+  .mobileForm {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .formTitle {
+    font-size: 1.4rem;
+  }
+}
